@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="./StyleSheet.css">
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+  <script src="firebase.js"></script>
+  <script src="auth.js"></script>
+  <script src="Services.js"></script>
+</head>
+<body onload="checkAuth()">
+  <h2>Admin Dashboard</h2>
+  <input id="serviceName" placeholder="Service Name">
+  <input id="serviceDesc" placeholder="Description">
+  <button onclick="createService()">Create Service</button>
+  <ul id="services"></ul>
+
+  <button class="logout" onclick="logoutUser()">Logout</button>
+
+  <script>
+    function checkAuth() {
+      window.auth.onAuthStateChanged(user => {
+        if (!user) {
+          window.location.href = 'first.html';
+          return;
+        }
+        loadServices();
+      });
+    }
+  </script>
+</body>
+</html>
