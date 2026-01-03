@@ -1,1 +1,1 @@
-# E-gram-panchayet
+# Dashboard-and-Registeration-part
